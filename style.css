@@ -1,0 +1,355 @@
+/* =========================================================
+   O MENTALISTA — tema visual: noir policial
+   Paleta:
+   --ink       #0b0e14  fundo quase preto azulado
+   --steel     #141a24  paineis
+   --slate     #232c3a  bordas / hover
+   --fog       #8b97ab  texto secundário
+   --paper     #e9e4d8  texto principal (tom "papel antigo")
+   --case-red  #8c1f28  Red John / alertas
+   --clue-gold #c9a35a  destaque de pistas / mentalista
+   ========================================================= */
+
+:root {
+  --ink: #0b0e14;
+  --steel: #141a24;
+  --slate: #232c3a;
+  --fog: #8b97ab;
+  --paper: #e9e4d8;
+  --case-red: #8c1f28;
+  --clue-gold: #c9a35a;
+  font-family: 'Georgia', 'Iowan Old Style', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  user-select: none;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hidden { display: none !important; }
+
+/* ===================== TELA DE ABERTURA ===================== */
+#start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(140,31,40,0.12), transparent 60%),
+    linear-gradient(180deg, #05070b 0%, #0b0e14 60%, #05070b 100%);
+}
+
+.start-card {
+  text-align: center;
+  padding: 48px 56px;
+  border: 1px solid var(--slate);
+  background: rgba(20, 26, 36, 0.55);
+  backdrop-filter: blur(2px);
+  max-width: 560px;
+}
+
+.eyebrow {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--clue-gold);
+  margin: 0 0 8px;
+  font-family: 'Courier New', monospace;
+}
+
+.start-card h1 {
+  font-size: 52px;
+  letter-spacing: 0.12em;
+  margin: 0 0 12px;
+  color: var(--paper);
+  text-shadow: 0 0 30px rgba(140,31,40,0.35);
+}
+
+.tagline {
+  font-style: italic;
+  color: var(--fog);
+  margin-bottom: 32px;
+}
+
+#btn-start, #btn-continue, #btn-resume, #btn-save, #btn-objectives, #btn-deduce {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  margin-bottom: 10px;
+  background: var(--case-red);
+  border: none;
+  color: var(--paper);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+#btn-start:hover, #btn-continue:hover, #btn-resume:hover, #btn-save:hover, #btn-objectives:hover, #btn-deduce:hover:not(:disabled) {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+#btn-deduce:disabled { background: var(--slate); color: var(--fog); cursor: not-allowed; }
+
+.secondary { background: var(--slate) !important; }
+
+.controls-hint {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--fog);
+}
+.controls-hint b { color: var(--clue-gold); }
+
+/* ===================== HUD ===================== */
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; font-family: 'Courier New', monospace; }
+#hud button { pointer-events: auto; }
+
+.hud-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clue-gold);
+  margin-bottom: 4px;
+}
+
+#hud-top-left {
+  position: absolute; top: 18px; left: 18px;
+}
+#objective-box {
+  background: rgba(11,14,20,0.7);
+  border-left: 3px solid var(--case-red);
+  padding: 10px 16px;
+  max-width: 340px;
+}
+#objective-text { font-size: 14px; color: var(--paper); }
+
+#hud-top-right {
+  position: absolute; top: 18px; right: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+#clue-counter {
+  background: rgba(11,14,20,0.7);
+  padding: 8px 14px;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--clue-gold);
+  font-size: 14px;
+}
+#hud-top-right button {
+  background: rgba(11,14,20,0.7);
+  border: 1px solid var(--slate);
+  color: var(--paper);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+#hud-top-right button:hover { border-color: var(--clue-gold); color: var(--clue-gold); }
+
+#hud-bottom-left {
+  position: absolute; bottom: 18px; left: 18px; width: 260px;
+}
+#mentalist-bar-bg {
+  width: 100%; height: 10px;
+  background: var(--slate);
+  border: 1px solid #000;
+}
+#mentalist-bar-fill {
+  height: 100%; width: 100%;
+  background: linear-gradient(90deg, var(--clue-gold), #f0d090);
+  transition: width 0.1s linear;
+}
+
+#minimap-wrap {
+  position: absolute; bottom: 18px; right: 18px;
+  background: rgba(11,14,20,0.7);
+  padding: 8px;
+  border: 1px solid var(--slate);
+}
+#minimap { display: block; background: #05070b; }
+
+#interact-indicator {
+  position: absolute; bottom: 44%; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(11,14,20,0.85);
+  border: 1px solid var(--clue-gold);
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--clue-gold);
+}
+
+#crosshair {
+  position: absolute; top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(233,228,216,0.6);
+}
+
+/* filtro visual do modo Observação Mentalista aplicado ao canvas */
+#game-canvas.mentalist-active {
+  filter: grayscale(0.55) contrast(1.15) saturate(0.6) brightness(0.95);
+}
+
+/* ===================== DIÁLOGO ===================== */
+#dialogue-box {
+  position: fixed;
+  bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 90vw);
+  background: rgba(11,14,20,0.92);
+  border: 1px solid var(--slate);
+  border-top: 3px solid var(--case-red);
+  display: flex;
+  gap: 16px;
+  padding: 18px 22px;
+  z-index: 20;
+  font-family: 'Georgia', serif;
+}
+.dialogue-portrait {
+  width: 64px; height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--slate);
+  border: 2px solid var(--clue-gold);
+  background-size: cover;
+  background-position: center;
+}
+.dialogue-name {
+  color: var(--clue-gold);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.dialogue-text { font-size: 16px; line-height: 1.5; margin-bottom: 10px; }
+.dialogue-options { display: flex; flex-direction: column; gap: 6px; }
+.dialogue-options button {
+  text-align: left;
+  background: var(--steel);
+  border: 1px solid var(--slate);
+  color: var(--paper);
+  padding: 8px 12px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+.dialogue-options button:hover { border-color: var(--clue-gold); color: var(--clue-gold); }
+
+/* ===================== TOAST DE PISTA ===================== */
+#clue-toast {
+  position: fixed; top: 90px; left: 50%; transform: translateX(-50%);
+  background: rgba(11,14,20,0.92);
+  border: 1px solid var(--clue-gold);
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 10px;
+  z-index: 30;
+  animation: toast-in 0.25s ease-out;
+}
+.clue-toast-icon { font-size: 20px; }
+.clue-toast-title { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clue-gold); font-family: 'Courier New', monospace; }
+#clue-toast-name { font-size: 14px; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -10px);} to { opacity: 1; transform: translate(-50%, 0);} }
+
+/* ===================== PAINÉIS ===================== */
+.panel {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 90vw);
+  max-height: 78vh;
+  background: rgba(11,14,20,0.97);
+  border: 1px solid var(--slate);
+  border-top: 3px solid var(--clue-gold);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+.panel-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--slate);
+}
+.panel-header h2 {
+  margin: 0; font-size: 18px; letter-spacing: 0.08em;
+  color: var(--paper); font-family: 'Courier New', monospace; text-transform: uppercase;
+}
+.btn-close {
+  background: none; border: none; color: var(--fog);
+  font-size: 16px; cursor: pointer;
+}
+.btn-close:hover { color: var(--case-red); }
+.panel-body { padding: 18px 20px; overflow-y: auto; }
+.empty-msg, .hint-msg { color: var(--fog); font-style: italic; }
+
+.clue-entry {
+  border-left: 3px solid var(--clue-gold);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: rgba(35,44,58,0.4);
+}
+.clue-entry .clue-name { color: var(--clue-gold); font-weight: bold; margin-bottom: 2px; }
+.clue-entry .clue-desc { font-size: 13px; color: var(--fog); }
+.clue-entry .clue-loc { font-size: 11px; color: var(--fog); font-style: italic; margin-top: 4px; }
+
+#deduction-clues {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+}
+.deduction-chip {
+  padding: 6px 12px;
+  background: var(--steel);
+  border: 1px solid var(--slate);
+  cursor: pointer;
+  font-size: 13px;
+}
+.deduction-chip.selected { border-color: var(--case-red); color: var(--case-red); }
+#deduction-conclusions { margin-top: 16px; }
+.conclusion-entry {
+  border-left: 3px solid var(--case-red);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: rgba(140,31,40,0.08);
+  font-size: 14px;
+}
+
+.mission-objective {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.mission-objective.done { color: var(--fog); text-decoration: line-through; }
+.mission-objective .obj-mark { color: var(--clue-gold); }
+
+#pause-menu .panel-body button {
+  display: block; width: 100%; margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+  .controls-hint { font-size: 10px; }
+  #hud-top-left { max-width: 60vw; }
+}

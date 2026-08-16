@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O Mentalista — Investigações</title>
+<link rel="stylesheet" href="style.css" />
+<!-- Three.js via CDN, carregado como módulo ES -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+  <!-- ======================= TELA DE ABERTURA ======================= -->
+  <div id="start-screen">
+    <div class="start-card">
+      <p class="eyebrow">Um jogo de investigação inspirado em</p>
+      <h1>O MENTALISTA</h1>
+      <p class="tagline">"Tudo é óbvio, quando você sabe o que procurar."</p>
+      <button id="btn-start">Iniciar investigação</button>
+      <button id="btn-continue" class="secondary" style="display:none;">Continuar caso salvo</button>
+      <div class="controls-hint">
+        <span><b>WASD</b> mover</span>
+        <span><b>Shift</b> correr</span>
+        <span><b>Mouse</b> câmera</span>
+        <span><b>E</b> interagir</span>
+        <span><b>F</b> analisar pista</span>
+        <span><b>Q</b> Observação Mentalista</span>
+        <span><b>ESC</b> menu</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= CANVAS DO JOGO ======================= -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ======================= HUD ======================= -->
+  <div id="hud" class="hidden">
+
+    <div id="hud-top-left">
+      <div id="objective-box">
+        <span class="hud-label">Objetivo atual</span>
+        <span id="objective-text">—</span>
+      </div>
+    </div>
+
+    <div id="hud-top-right">
+      <div id="clue-counter">
+        <span class="hud-icon">🔍</span>
+        <span id="clue-count">0</span>
+      </div>
+      <button id="btn-notebook" title="Caderno de Investigação">📓 Caderno</button>
+      <button id="btn-deduction" title="Quadro de Dedução">🧩 Dedução</button>
+    </div>
+
+    <div id="hud-bottom-left">
+      <div id="mentalist-bar-wrap">
+        <span class="hud-label">Observação Mentalista</span>
+        <div id="mentalist-bar-bg">
+          <div id="mentalist-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="150" height="150"></canvas>
+      <span class="hud-label" style="text-align:center;display:block;">Mapa</span>
+    </div>
+
+    <div id="interact-indicator" class="hidden">
+      <span id="interact-text">Pressione E para interagir</span>
+    </div>
+
+    <div id="crosshair"></div>
+  </div>
+
+  <!-- ======================= CAIXA DE DIÁLOGO ======================= -->
+  <div id="dialogue-box" class="hidden">
+    <div class="dialogue-portrait" id="dialogue-portrait"></div>
+    <div class="dialogue-content">
+      <div class="dialogue-name" id="dialogue-name">—</div>
+      <div class="dialogue-text" id="dialogue-text">—</div>
+      <div class="dialogue-options" id="dialogue-options"></div>
+    </div>
+  </div>
+
+  <!-- ======================= NOTIFICAÇÃO DE PISTA ======================= -->
+  <div id="clue-toast" class="hidden">
+    <span class="clue-toast-icon">🔎</span>
+    <div>
+      <div class="clue-toast-title">Nova pista registrada</div>
+      <div id="clue-toast-name">—</div>
+    </div>
+  </div>
+
+  <!-- ======================= CADERNO DE INVESTIGAÇÃO ======================= -->
+  <div id="notebook-panel" class="panel hidden">
+    <div class="panel-header">
+      <h2>Caderno de Investigação</h2>
+      <button class="btn-close" data-close="notebook-panel">✕</button>
+    </div>
+    <div class="panel-body" id="notebook-body">
+      <p class="empty-msg">Nenhuma pista encontrada ainda. Explore a cena do crime.</p>
+    </div>
+  </div>
+
+  <!-- ======================= QUADRO DE DEDUÇÃO ======================= -->
+  <div id="deduction-panel" class="panel hidden">
+    <div class="panel-header">
+      <h2>Quadro de Dedução</h2>
+      <button class="btn-close" data-close="deduction-panel">✕</button>
+    </div>
+    <div class="panel-body">
+      <p class="hint-msg">Selecione duas pistas conectadas para formar uma conclusão.</p>
+      <div id="deduction-clues"></div>
+      <button id="btn-deduce" disabled>Conectar pistas</button>
+      <div id="deduction-conclusions"></div>
+    </div>
+  </div>
+
+  <!-- ======================= MENU DE MISSÕES ======================= -->
+  <div id="mission-panel" class="panel hidden">
+    <div class="panel-header">
+      <h2 id="mission-title">Missão</h2>
+      <button class="btn-close" data-close="mission-panel">✕</button>
+    </div>
+    <div class="panel-body" id="mission-body"></div>
+  </div>
+
+  <!-- ======================= MENU ESC ======================= -->
+  <div id="pause-menu" class="panel hidden">
+    <div class="panel-header">
+      <h2>Menu</h2>
+      <button class="btn-close" data-close="pause-menu">✕</button>
+    </div>
+    <div class="panel-body">
+      <button id="btn-resume">Retomar</button>
+      <button id="btn-save">Salvar Progresso</button>
+      <button id="btn-objectives">Ver Objetivos da Missão</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
